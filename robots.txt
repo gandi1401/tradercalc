@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://gandi1401.github.io/tradercalc/sitemap.xml
