@@ -2,12 +2,62 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
- <meta name="google-adsense-account" content="ca-pub-4615053770380388">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1120">
-<title>TraderCalc 2.1</title>
- <meta name="google-site-verification" content="3KZMT8wPYICvxArKBxuCurhJgH0euEBNWsWhrlG6hf0" />
+
+<title>TraderCalc - Kalkulator Lot dan Risiko Trading Gratis</title>
+
+<meta name="description" content="TraderCalc adalah kalkulator trading gratis untuk menghitung lot, risiko, Risk Reward, dan estimasi Profit Loss. Mendukung Exness, HFM, XAUUSD, Forex, dan Bitcoin.">
+
+<meta name="keywords" content="TraderCalc, kalkulator lot trading, kalkulator risiko trading, kalkulator XAUUSD, kalkulator Forex, kalkulator Risk Reward, kalkulator Profit Loss, kalkulator trading gratis">
+
+<meta name="author" content="TraderCalc">
+<meta name="robots" content="index, follow">
+<meta name="language" content="Indonesian">
+
+<link rel="canonical" href="https://gandi1401.github.io/tradercalc/">
+
+<!-- Google AdSense -->
+<meta name="google-adsense-account" content="ca-pub-4615053770380388">
+
+<!-- Google Search Console: pertahankan kode verifikasi -->
+<meta name="google-site-verification" content="3KZMT8wPYICvxArKBxuCurhJgH0euEBNWsWhrlG6hf0">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="TraderCalc - Kalkulator Trading Gratis">
+<meta property="og:description" content="Hitung lot, risiko trading, Risk Reward, dan Profit Loss dengan TraderCalc.">
+<meta property="og:url" content="https://gandi1401.github.io/tradercalc/">
+<meta property="og:site_name" content="TraderCalc">
+<meta property="og:locale" content="id_ID">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TraderCalc - Kalkulator Trading Gratis">
+<meta name="twitter:description" content="Kalkulator lot, risiko, Risk Reward, dan Profit Loss gratis.">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "TraderCalc",
+  "alternateName": "TraderCalc 2.1",
+  "url": "https://gandi1401.github.io/tradercalc/",
+  "description": "Kalkulator trading gratis untuk menghitung ukuran lot, risiko, Risk Reward, dan estimasi Profit Loss.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": "id"
+}
+</script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b1120;color:#e5e7eb;font-family:Arial,sans-serif;line-height:1.6}
@@ -41,8 +91,8 @@ a{color:#38bdf8}
 @media(max-width:480px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
 
+<body>
 <header>
 <h1>TraderCalc 2.1</h1>
 <p>Trading Calculator • Risk Management • Exness & HFM</p>
@@ -239,7 +289,9 @@ Penting: Preset broker hanya mengisi nilai awal. Tick Value harus diperiksa dan 
 <h2>Riwayat Perhitungan</h2>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Tanggal</th><th>Jenis</th><th>Hasil</th></tr></thead>
+<thead>
+<tr><th>Tanggal</th><th>Jenis</th><th>Hasil</th></tr>
+</thead>
 <tbody id="historyBody"></tbody>
 </table>
 </div>
@@ -252,6 +304,7 @@ Penting: Preset broker hanya mengisi nilai awal. Tick Value harus diperiksa dan 
 <section id="settings" class="panel">
 <div class="card">
 <h2>Pengaturan</h2>
+
 <label>Nama Pengguna</label>
 <input id="userName" placeholder="Masukkan nama">
 
@@ -270,10 +323,16 @@ Penting: Preset broker hanya mengisi nilai awal. Tick Value harus diperiksa dan 
 <!-- TENTANG -->
 <section id="about" class="panel">
 <div class="card">
-<h2>Tentang Kami</h2>
+<h2>Tentang TraderCalc</h2>
+
 <p>Selamat datang di <b>TraderCalc 2.1</b>.</p>
-<p>TraderCalc merupakan website kalkulator trading yang dirancang untuk membantu trader menghitung ukuran lot, risiko, Stop Loss, Take Profit, dan estimasi Profit/Loss.</p>
+
+<p>TraderCalc merupakan website kalkulator trading gratis yang dirancang untuk membantu trader menghitung ukuran lot, risiko, Stop Loss, Take Profit, dan estimasi Profit/Loss.</p>
+
 <p>Website ini menyediakan alat bantu perhitungan untuk Forex, Gold, Bitcoin, dan instrumen lainnya.</p>
+
+<p>TraderCalc menyediakan pilihan preset Exness dan HFM serta pengaturan spesifikasi instrumen secara manual.</p>
+
 <p>TraderCalc adalah proyek independen dan bukan bagian resmi dari Exness, HFM, atau broker lainnya.</p>
 </div>
 </section>
@@ -284,9 +343,8 @@ Penting: Preset broker hanya mengisi nilai awal. Tick Value harus diperiksa dan 
 <h2>Hubungi Kami</h2>
 <p>Kami terbuka terhadap kritik, saran, dan pertanyaan.</p>
 
-<a href="https://mail.google.com/mail/?view=cm&fs=1&to=mangujang1401@gmail.com"
-target="_blank">
-  Kirim Email ke TraderCalc
+<a href="https://mail.google.com/mail/?view=cm&fs=1&to=mangujang1401@gmail.com" target="_blank" rel="noopener">
+Kirim Email ke TraderCalc
 </a>
 
 <p>Email: mangujang1401@gmail.com</p>
@@ -297,12 +355,16 @@ target="_blank">
 <section id="privacy" class="panel">
 <div class="card">
 <h2>Kebijakan Privasi</h2>
+
 <h3>Informasi Pengguna</h3>
 <p>TraderCalc menyimpan pengaturan dan riwayat perhitungan menggunakan penyimpanan lokal browser pada perangkat pengguna.</p>
+
 <h3>Penyimpanan Data</h3>
 <p>Data lokal dapat hilang jika pengguna menghapus data browser atau menggunakan perangkat lain.</p>
+
 <h3>Cookie dan Iklan</h3>
 <p>Jika layanan analitik atau iklan pihak ketiga ditambahkan, layanan tersebut dapat menggunakan cookie sesuai kebijakan masing-masing.</p>
+
 <h3>Perubahan Kebijakan</h3>
 <p>Kebijakan ini dapat diperbarui sewaktu-waktu.</p>
 </div>
@@ -312,16 +374,22 @@ target="_blank">
 <section id="disclaimer" class="panel">
 <div class="card">
 <h2>Disclaimer</h2>
+
 <p>TraderCalc merupakan alat bantu perhitungan dan edukasi, bukan penasihat keuangan dan bukan penyedia sinyal trading.</p>
+
 <p>Hasil perhitungan merupakan estimasi. Hasil transaksi sebenarnya dapat berbeda karena spread, komisi, swap, slippage, konversi mata uang, serta spesifikasi broker.</p>
+
 <p>Trading memiliki risiko kerugian, termasuk kemungkinan kehilangan seluruh modal.</p>
+
 <p>Pengguna bertanggung jawab untuk memeriksa spesifikasi instrumen pada platform broker sebelum membuka transaksi.</p>
 </div>
 </section>
 
 </main>
 
-<footer>TraderCalc 2.1 © 2026 — Trading Calculator</footer>
+<footer>
+TraderCalc 2.1 © 2026 — Trading Calculator
+</footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -365,10 +433,14 @@ function applyPreset(){
   else contract=100000;
  }
  else if(symbol==='BTCUSD'){
-  tick=0.01;contract=1;
+  tick=0.01;
+  contract=1;
  }
  else if(symbol==='Index'){
-  tick=0.1;contract=1;min=0.1;step=0.1;
+  tick=0.1;
+  contract=1;
+  min=0.1;
+  step=0.1;
  }
 
  $('contract').value=contract;
@@ -377,7 +449,7 @@ function applyPreset(){
  $('lotStep').value=step;
  $('maxLot').value=200;
 
- // Tick value is deliberately not guessed.
+ // Tick Value sengaja tidak ditebak.
  $('tickValue').value='';
  $('lotResult').textContent='Preset diperbarui. Masukkan Tick Value sesuai spesifikasi simbol broker.';
 }
@@ -395,10 +467,12 @@ function saveHistory(type,result){
 function renderHistory(){
  let h=JSON.parse(localStorage.getItem('tc21History')||'[]');
  $('historyBody').innerHTML='';
+
  if(!h.length){
   $('historyBody').innerHTML='<tr><td colspan="3">Belum ada riwayat.</td></tr>';
   return;
  }
+
  h.forEach(item=>{
   const tr=document.createElement('tr');
   [item.date,item.type,item.result].forEach(v=>{
@@ -419,13 +493,22 @@ function clearHistory(){
 
 function exportCSV(){
  let h=JSON.parse(localStorage.getItem('tc21History')||'[]');
- if(!h.length){alert('Belum ada riwayat.');return;}
+
+ if(!h.length){
+  alert('Belum ada riwayat.');
+  return;
+ }
+
  let rows=[['Tanggal','Jenis','Hasil'],...h.map(x=>[x.date,x.type,x.result])];
+
  let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+
  let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
  let url=URL.createObjectURL(blob);
  let a=document.createElement('a');
- a.href=url;a.download='TraderCalc-Riwayat.csv';a.click();
+ a.href=url;
+ a.download='TraderCalc-Riwayat.csv';
+ a.click();
  URL.revokeObjectURL(url);
 }
 
@@ -463,6 +546,7 @@ function calculateLot(){
   $('lotResult').innerHTML='<span class="bad">Lot hasil hitung di bawah minimum lot '+minLot+'.</span>';
   return;
  }
+
  if(rounded>maxLot){
   $('lotResult').innerHTML='<span class="bad">Lot melebihi maksimum lot '+maxLot+'.</span>';
   return;
@@ -487,19 +571,26 @@ function calculateLot(){
 function calculateRR(){
  const e=val('rrEntry'),s=val('rrSL'),t=val('rrTP');
  const dir=$('rrDirection').value;
+
  if(!positive(e)||!positive(s)||!positive(t)){
-  $('rrResult').innerHTML='<span class="bad">Masukkan harga yang valid.</span>';return;
+  $('rrResult').innerHTML='<span class="bad">Masukkan harga yang valid.</span>';
+  return;
  }
+
  if((dir==='BUY'&&(s>=e||t<=e))||(dir==='SELL'&&(s<=e||t>=e))){
-  $('rrResult').innerHTML='<span class="bad">Periksa posisi Stop Loss dan Take Profit.</span>';return;
+  $('rrResult').innerHTML='<span class="bad">Periksa posisi Stop Loss dan Take Profit.</span>';
+  return;
  }
+
  const risk=Math.abs(e-s),reward=Math.abs(t-e);
  const ratio=reward/risk;
  const result='1 : '+fmt(ratio,2);
+
  $('rrResult').innerHTML=
  '<p>Risiko harga: <strong>'+fmt(risk,6)+'</strong></p>'+
  '<p>Target reward: <strong>'+fmt(reward,6)+'</strong></p>'+
  '<p>Risk : Reward: <strong>'+result+'</strong></p>';
+
  saveHistory('Risk Reward',result);
 }
 
@@ -516,6 +607,7 @@ function calculatePnL(){
 
  let movement=exit-entry;
  if(dir==='SELL')movement=-movement;
+
  const ticks=movement/tickSize;
  const pnl=ticks*tickValue*lot;
  const result=(pnl>=0?'+':'')+money(pnl,currency);
@@ -543,5 +635,6 @@ loadSettings();
 applyPreset();
 renderHistory();
 </script>
+
 </body>
 </html>
