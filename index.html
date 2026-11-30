@@ -127,10 +127,26 @@ a{color:#38bdf8}
 <h2>Kalkulator Lot</h2>
 
 <label>Broker</label>
-<select id="broker" onchange="applyPreset()">
-<option value="Exness">Exness</option>
-<option value="HFM">HFM</option>
-<option value="Manual">Broker lainnya / Manual</option>
+<select id="broker" onchange="updateAccountOptions()">
+  <option value="Exness">Exness</option>
+  <option value="HFM">HFM</option>
+  <option value="Manual">Broker lainnya / Manual</option>
+</select>
+
+<label>Broker</label>
+<select id="broker" onchange="updateAccountOptions()">
+  <option value="Exness">Exness</option>
+  <option value="HFM">HFM</option>
+  <option value="Manual">Broker lainnya / Manual</option>
+</select>
+
+<label>Jenis Akun</label>
+<select id="account" onchange="applyPreset()">
+  <option value="Standard">Standard</option>
+  <option value="Standard Cent">Standard Cent</option>
+  <option value="Pro">Pro</option>
+  <option value="Raw Spread">Raw Spread</option>
+  <option value="Zero">Zero</option>
 </select>
 
 <label>Jenis Akun</label>
