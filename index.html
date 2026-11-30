@@ -105,6 +105,7 @@ footer a{color:#1765a5;text-decoration:none;margin:0 5px}
 </nav>
 
 <!-- KALKULATOR LOT -->
+ <button onclick="showPage('tick',this)">Panduan Tick Value</button>
 <section id="page-lot">
 
 <div class="card">
@@ -227,6 +228,71 @@ Kalkulator menggunakan jarak Entry ke Stop Loss, Tick Size, Tick Value, saldo, d
 </p>
 </div>
 
+</section>
+
+<!-- PANDUAN TICK VALUE -->
+<section id="page-tick" class="hidden">
+ <div class="card">
+  <h2>Panduan Tick Value XAUUSD</h2>
+  <p class="small">
+   Referensi nilai Tick Value untuk XAUUSD. Nilai berikut merupakan contoh berdasarkan asumsi ukuran kontrak dan Tick Size, bukan jaminan nilai untuk semua jenis akun.
+  </p>
+
+  <div style="overflow-x:auto">
+   <table>
+    <thead>
+     <tr>
+      <th>Broker</th>
+      <th>Akun</th>
+      <th>Mata Uang</th>
+      <th>Tick Value / 1 Lot</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <td>Exness</td>
+      <td>Standard</td>
+      <td>USD</td>
+      <td>$1 (perkiraan)</td>
+     </tr>
+     <tr>
+      <td>HFM</td>
+      <td>Premium</td>
+      <td>USD</td>
+      <td>$1 (perkiraan)</td>
+     </tr>
+     <tr>
+      <td>HFM</td>
+      <td>Pro</td>
+      <td>USD</td>
+      <td>$1 (perkiraan)</td>
+     </tr>
+     <tr>
+      <td>HFM</td>
+      <td>Zero</td>
+      <td>USD</td>
+      <td>$1 (perkiraan)</td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+
+  <h3>Contoh perhitungan XAUUSD</h3>
+  <p>Contract Size: 100</p>
+  <p>Tick Size: 0,01</p>
+  <p>Harga emas berubah sebesar 0,01.</p>
+  <p>Perkiraan nilai per tick untuk 1 lot: $1.</p>
+
+  <div class="result">
+   <strong>$1</strong>
+   <p>Contoh Tick Value per 1 lot XAUUSD dengan akun USD.</p>
+  </div>
+
+  <h3>Catatan penting</h3>
+  <p class="small">
+   Nilai Tick Value dapat berbeda menurut spesifikasi simbol, ukuran kontrak, mata uang akun, dan kurs konversi. Periksa spesifikasi XAUUSD di MT4 atau MT5 sebelum menggunakan angka ini untuk trading.
+  </p>
+ </div>
 </section>
 
 <!-- RISK REWARD -->
