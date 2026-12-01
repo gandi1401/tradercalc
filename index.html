@@ -5,22 +5,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="TraderCalc 2.2 adalah kalkulator trading gratis untuk menghitung lot, risiko, risk reward, dan profit loss. Mendukung Exness dan HFM.">
+<meta name="description" content="TraderCalc 2.3 adalah kalkulator trading gratis untuk menghitung lot, risiko, risk reward, dan profit loss. Mendukung Exness dan HFM.">
 <meta name="keywords" content="kalkulator trading, kalkulator lot, XAUUSD, Exness, HFM, risk management">
 <meta name="author" content="TraderCalc">
 <meta name="robots" content="index, follow">
-<meta name="google-site-verification" content="_B2y1g2DYicpZTq5kWer9slNLcNTV9b-KgLeK2noXPQ" />
+<meta name="google-site-verification" content="_B2y1g2DYicpZTq5kWer9slNLcNTV9b-KgLeK2noXPQ">
 <meta name="google-adsense-account" content="ca-pub-4615053770380388">
 
 <link rel="canonical" href="https://gandi1401.github.io/tradercalc/">
 <link rel="icon" type="image/png" href="logo.png">
 
-<meta property="og:title" content="TraderCalc 2.2 - Trading Calculator">
+<meta property="og:title" content="TraderCalc 2.3 - Trading Calculator">
 <meta property="og:description" content="Kalkulator lot, risiko, Risk Reward dan Profit Loss gratis.">
 <meta property="og:url" content="https://gandi1401.github.io/tradercalc/">
 <meta property="og:type" content="website">
 
-<title>TraderCalc 2.2 - Trading Calculator</title>
+<title>TraderCalc 2.3 - Trading Calculator</title>
 
 <style>
 *{box-sizing:border-box}
@@ -29,19 +29,20 @@ body{
  margin:0;
  background:#f1f5f9;
  color:#172033;
- font-family:Arial,sans-serif
+ font-family:Arial,sans-serif;
+ line-height:1.5
 }
 
 header{
  background:linear-gradient(135deg,#102b50,#1765a5);
  color:white;
  text-align:center;
- padding:25px 15px
+ padding:24px 15px
 }
 
 .logo{
- width:85px;
- height:85px;
+ width:80px;
+ height:80px;
  object-fit:contain;
  border-radius:15px;
  margin-bottom:8px
@@ -60,7 +61,8 @@ nav{
  display:flex;
  gap:7px;
  overflow-x:auto;
- padding:5px 0 12px
+ padding:5px 0 12px;
+ scrollbar-width:thin
 }
 
 nav button{
@@ -97,14 +99,15 @@ label{
  margin:12px 0 6px
 }
 
-input,select,textarea{
+input,select{
  width:100%;
  padding:11px;
  border:1px solid #cbd5e1;
  border-radius:8px;
  font-size:15px;
  background:white;
- color:#172033
+ color:#172033;
+ min-width:0
 }
 
 input:focus,select:focus{
@@ -134,46 +137,49 @@ button.primary{
 button.secondary{
  border:0;
  border-radius:7px;
- padding:9px 12px;
+ padding:10px 12px;
  background:#e2e8f0;
  color:#172033;
  font-weight:bold;
  cursor:pointer;
- margin-top:8px
+ margin:5px 3px 0 0
 }
+
+button:active{opacity:.8}
 
 .result{
  background:#eff6ff;
  border:1px solid #bfdbfe;
  border-radius:10px;
  padding:15px;
- margin-top:15px
+ margin-top:15px;
+ overflow-wrap:anywhere
 }
 
 .result strong{
- font-size:23px;
+ font-size:25px;
  color:#07549b
 }
+
+.result p{margin:7px 0}
 
 .small{
  font-size:12px;
  color:#64748b;
- line-height:1.6
+ line-height:1.7
 }
 
 .warning{
  color:#b45309;
  font-size:13px;
  margin-top:9px;
- line-height:1.5
+ line-height:1.6
 }
 
-.success{
- color:#15803d;
- font-size:13px
-}
+.success{color:#15803d;font-size:13px}
+.danger{color:#dc2626;font-size:13px}
 
-.hidden{display:none}
+.hidden{display:none!important}
 
 table{
  width:100%;
@@ -184,10 +190,19 @@ table{
 td,th{
  padding:9px 6px;
  border-bottom:1px solid #e2e8f0;
- text-align:left
+ text-align:left;
+ white-space:nowrap
 }
 
 th{color:#164477}
+
+.table-wrap{overflow-x:auto}
+
+hr{
+ border:0;
+ border-top:1px solid #bfdbfe;
+ margin:12px 0
+}
 
 footer{
  text-align:center;
@@ -202,10 +217,20 @@ footer a{
  margin:0 5px
 }
 
+.info{
+ background:#f8fafc;
+ border-left:3px solid #1765a5;
+ padding:10px;
+ margin:12px 0;
+ font-size:12px;
+ color:#475569
+}
+
 @media(max-width:500px){
  .grid{grid-template-columns:1fr}
  header h1{font-size:23px}
  .card{padding:14px}
+ nav button{padding:10px 12px}
 }
 </style>
 </head>
@@ -214,13 +239,12 @@ footer a{
 
 <header>
  <img src="logo.png" alt="Logo TraderCalc" class="logo">
- <h1>TraderCalc 2.2</h1>
+ <h1>TraderCalc 2.3</h1>
  <p>Trading Calculator • Risk Management • Exness & HFM</p>
 </header>
 
 <div class="container">
 
-<!-- MENU NAVIGASI -->
 <nav>
  <button class="active" onclick="showPage('lot',this)">Kalkulator Lot</button>
  <button onclick="showPage('tick',this)">Panduan Tick Value</button>
@@ -232,12 +256,15 @@ footer a{
 </nav>
 
 <!-- KALKULATOR LOT -->
+
 <section id="page-lot">
 
 <div class="card">
+
 <h2>Kalkulator Lot Trading</h2>
 
 <div class="grid">
+
  <div>
   <label>Broker</label>
   <select id="broker" onchange="updateAccountOptions()">
@@ -249,17 +276,13 @@ footer a{
 
  <div>
   <label>Jenis Akun</label>
-  <select id="account" onchange="applyPreset()">
-   <option value="Standard">Standard</option>
-   <option value="Standard Cent">Standard Cent</option>
-   <option value="Pro">Pro</option>
-   <option value="Raw Spread">Raw Spread</option>
-   <option value="Zero">Zero</option>
-  </select>
+  <select id="account" onchange="applyPreset()"></select>
  </div>
+
 </div>
 
 <div class="grid">
+
  <div>
   <label>Instrumen</label>
   <select id="symbol" onchange="applyPreset()">
@@ -281,9 +304,11 @@ footer a{
    <option value="IDR">IDR</option>
   </select>
  </div>
+
 </div>
 
 <div class="grid">
+
  <div>
   <label>Saldo Akun</label>
   <input type="number" id="balance" value="100" min="0" step="any">
@@ -293,18 +318,21 @@ footer a{
   <label>Risiko (%)</label>
   <input type="number" id="risk" value="1" min="0.01" max="100" step="any">
  </div>
+
 </div>
 
 <div class="grid">
+
  <div>
   <label>Harga Entry</label>
-  <input type="number" id="entry" value="4000" step="any">
+  <input type="number" id="entry" value="4000" min="0" step="any">
  </div>
 
  <div>
   <label>Stop Loss</label>
-  <input type="number" id="sl" value="3990" step="any">
+  <input type="number" id="sl" value="3990" min="0" step="any">
  </div>
+
 </div>
 
 <label>Posisi</label>
@@ -316,136 +344,142 @@ footer a{
 <h3>Spesifikasi Kontrak</h3>
 
 <div class="grid">
+
  <div>
   <label>Contract Size</label>
-  <input type="number" id="contract" value="100" step="any">
+  <input type="number" id="contract" value="100" min="0" step="any">
  </div>
 
  <div>
   <label>Tick Size</label>
-  <input type="number" id="tickSize" value="0.01" step="any">
+  <input type="number" id="tickSize" value="0.01" min="0" step="any">
  </div>
 
  <div>
   <label>Tick Value</label>
-  <input type="number" id="tickValue" placeholder="Isi sesuai broker" step="any">
+  <input type="number" id="tickValue" placeholder="Isi sesuai broker" min="0" step="any">
  </div>
 
  <div>
   <label>Minimal Lot</label>
-  <input type="number" id="minLot" value="0.01" step="any">
+  <input type="number" id="minLot" value="0.01" min="0" step="any">
  </div>
 
  <div>
   <label>Maksimal Lot</label>
-  <input type="number" id="maxLot" value="200" step="any">
+  <input type="number" id="maxLot" value="200" min="0" step="any">
  </div>
 
  <div>
   <label>Lot Step</label>
-  <input type="number" id="lotStep" value="0.01" step="any">
+  <input type="number" id="lotStep" value="0.01" min="0" step="any">
  </div>
+
 </div>
 
-<p class="small">
-Tick Value harus disesuaikan dengan spesifikasi simbol dan mata uang akun di broker. Jangan menganggap nilai Tick Value selalu sama untuk semua instrumen atau jenis akun.
-</p>
+<div class="info">
+ Tick Value adalah nilai uang untuk perubahan satu Tick pada 1 Lot. Pastikan nilainya sesuai dengan mata uang akun dan spesifikasi simbol di MT4/MT5.
+</div>
 
 <button class="primary" onclick="calculateLot()">HITUNG LOT</button>
 
 <div id="lotResult"></div>
+
 </div>
 
 <div class="card">
 <h3>Catatan Perhitungan</h3>
 <p class="small">
-Kalkulator menggunakan jarak Entry ke Stop Loss, Tick Size, Tick Value, saldo, dan persentase risiko untuk memperkirakan ukuran lot. Hasil dapat berbeda karena komisi, spread, konversi mata uang, dan ketentuan broker.
+Perhitungan menggunakan saldo, persentase risiko, jarak Entry ke Stop Loss, Tick Size, Tick Value dan Lot Step. Hasil merupakan estimasi dan belum memasukkan spread, komisi, swap, slippage, serta perubahan nilai tukar.
 </p>
 </div>
 
 </section>
 
 <!-- PANDUAN TICK VALUE -->
+
 <section id="page-tick" class="hidden">
 
 <div class="card">
-<h2>Panduan Tick Value XAUUSD</h2>
+
+<h2>Panduan Tick Value</h2>
 
 <p class="small">
-Referensi nilai Tick Value untuk XAUUSD. Nilai berikut merupakan contoh berdasarkan asumsi ukuran kontrak dan Tick Size, bukan jaminan nilai untuk semua jenis akun.
+Berikut contoh perhitungan Tick Value berdasarkan spesifikasi kontrak. Ini bukan daftar nilai resmi semua broker.
 </p>
 
-<div style="overflow-x:auto">
+<div class="table-wrap">
 <table>
 <thead>
 <tr>
- <th>Broker</th>
- <th>Akun</th>
- <th>Mata Uang</th>
- <th>Tick Value / 1 Lot</th>
+<th>Instrumen</th>
+<th>Contract Size</th>
+<th>Tick Size</th>
+<th>Contoh Tick Value</th>
 </tr>
 </thead>
 
 <tbody>
 <tr>
- <td>Exness</td>
- <td>Standard</td>
- <td>USD</td>
- <td>$1 (perkiraan)</td>
+<td>XAUUSD</td>
+<td>100</td>
+<td>0.01</td>
+<td>$1</td>
 </tr>
-
 <tr>
- <td>HFM</td>
- <td>Premium</td>
- <td>USD</td>
- <td>$1 (perkiraan)</td>
+<td>EURUSD</td>
+<td>100000</td>
+<td>0.0001</td>
+<td>$10</td>
 </tr>
-
 <tr>
- <td>HFM</td>
- <td>Pro</td>
- <td>USD</td>
- <td>$1 (perkiraan)</td>
-</tr>
-
-<tr>
- <td>HFM</td>
- <td>Zero</td>
- <td>USD</td>
- <td>$1 (perkiraan)</td>
+<td>GBPUSD</td>
+<td>100000</td>
+<td>0.0001</td>
+<td>$10</td>
 </tr>
 </tbody>
 </table>
 </div>
 
-<h3>Contoh Perhitungan XAUUSD</h3>
+<h3>Contoh XAUUSD</h3>
 
 <p>Contract Size: 100</p>
-<p>Tick Size: 0,01</p>
-<p>Perubahan harga emas: 0,01</p>
-<p>Perkiraan nilai per tick untuk 1 lot: $1.</p>
+<p>Tick Size: 0.01</p>
+<p>Perubahan harga: 0.01</p>
 
 <div class="result">
- <strong>$1</strong>
- <p>Contoh Tick Value per 1 lot XAUUSD dengan akun USD.</p>
+<strong>$1</strong>
+<p>Contoh nilai Tick Value untuk 1 lot XAUUSD dengan akun USD dan spesifikasi tersebut.</p>
 </div>
 
-<h3>Catatan Penting</h3>
+<h3>Rumus Tick Value</h3>
 
 <p class="small">
-Nilai Tick Value dapat berbeda menurut spesifikasi simbol, ukuran kontrak, mata uang akun, dan kurs konversi. Periksa spesifikasi XAUUSD di MT4 atau MT5 sebelum menggunakan angka ini untuk trading.
+Tick Value = Contract Size × Tick Size
 </p>
+
+<p class="small">
+Rumus tersebut berlaku untuk instrumen tertentu ketika mata uang kuotasi sama dengan mata uang akun. Untuk instrumen seperti USDJPY, indeks, dan BTCUSD, konversi atau spesifikasi kontrak broker dapat diperlukan.
+</p>
+
+<div class="info">
+ Jangan menggunakan angka contoh secara otomatis untuk trading. Buka MT4/MT5, masuk ke spesifikasi simbol, dan periksa nilai Tick Value serta mata uang akun.
+</div>
 
 </div>
 </section>
 
 <!-- RISK REWARD -->
+
 <section id="page-rr" class="hidden">
 
 <div class="card">
+
 <h2>Kalkulator Risk Reward</h2>
 
 <div class="grid">
+
  <div>
   <label>Harga Entry</label>
   <input type="number" id="rrEntry" value="4000" step="any">
@@ -468,21 +502,26 @@ Nilai Tick Value dapat berbeda menurut spesifikasi simbol, ukuran kontrak, mata 
    <option value="SELL">SELL</option>
   </select>
  </div>
+
 </div>
 
 <button class="primary" onclick="calculateRR()">HITUNG RISK REWARD</button>
-<div id="rrResult"></div>
-</div>
 
+<div id="rrResult"></div>
+
+</div>
 </section>
 
 <!-- PROFIT LOSS -->
+
 <section id="page-pnl" class="hidden">
 
 <div class="card">
+
 <h2>Kalkulator Profit / Loss</h2>
 
 <div class="grid">
+
  <div>
   <label>Harga Entry</label>
   <input type="number" id="pEntry" value="4000" step="any">
@@ -509,35 +548,48 @@ Nilai Tick Value dapat berbeda menurut spesifikasi simbol, ukuran kontrak, mata 
  </div>
 
  <div>
+  <label>Mata Uang Akun</label>
+  <select id="pCurrency">
+   <option value="USD">USD</option>
+   <option value="USC">USC</option>
+   <option value="IDR">IDR</option>
+  </select>
+ </div>
+
+ <div>
   <label>Posisi</label>
   <select id="pDirection">
    <option value="BUY">BUY</option>
    <option value="SELL">SELL</option>
   </select>
  </div>
+
 </div>
 
 <button class="primary" onclick="calculatePNL()">HITUNG PROFIT / LOSS</button>
-<div id="pnlResult"></div>
-</div>
 
+<div id="pnlResult"></div>
+
+</div>
 </section>
 
 <!-- RIWAYAT -->
+
 <section id="page-history" class="hidden">
 
 <div class="card">
+
 <h2>Riwayat Perhitungan Lot</h2>
 
-<div style="overflow-x:auto">
+<div class="table-wrap">
 <table>
 <thead>
 <tr>
- <th>Tanggal</th>
- <th>Instrumen</th>
- <th>Broker</th>
- <th>Lot</th>
- <th>Risiko</th>
+<th>Tanggal</th>
+<th>Instrumen</th>
+<th>Broker</th>
+<th>Lot</th>
+<th>Risiko</th>
 </tr>
 </thead>
 <tbody id="historyBody"></tbody>
@@ -553,9 +605,11 @@ Nilai Tick Value dapat berbeda menurut spesifikasi simbol, ukuran kontrak, mata 
 </section>
 
 <!-- PENGATURAN -->
+
 <section id="page-settings" class="hidden">
 
 <div class="card">
+
 <h2>Pengaturan</h2>
 
 <label>Mata Uang Default</label>
@@ -571,14 +625,16 @@ Nilai Tick Value dapat berbeda menurut spesifikasi simbol, ukuran kontrak, mata 
 <button class="primary" onclick="saveSettings()">SIMPAN PENGATURAN</button>
 
 <p id="settingsMessage" class="success"></p>
-</div>
 
+</div>
 </section>
 
 <!-- TENTANG -->
+
 <section id="page-about" class="hidden">
 
 <div class="card">
+
 <h2>Tentang TraderCalc</h2>
 
 <p>
@@ -608,7 +664,7 @@ Email:
 </div>
 
 <footer>
-<p>TraderCalc 2.2 © 2026</p>
+<p>TraderCalc 2.3 © 2026</p>
 <a href="panduan-lot-xauusd.html">Panduan Lot XAUUSD</a>
 <a href="privasi.html">Privasi</a>
 <a href="disclaimer.html">Disclaimer</a>
@@ -617,16 +673,26 @@ Email:
 
 <script>
 
+"use strict";
+
 const $ = id => document.getElementById(id);
 
-// NAVIGASI HALAMAN
+const HISTORY_KEY = "tc23History";
+const SETTINGS_KEY = "tc23Settings";
+
+// NAVIGASI
+
 function showPage(page,btn){
 
  document.querySelectorAll("section[id^='page-']").forEach(section=>{
   section.classList.add("hidden");
  });
 
- $("page-"+page).classList.remove("hidden");
+ const target=$("page-"+page);
+
+ if(!target)return;
+
+ target.classList.remove("hidden");
 
  document.querySelectorAll("nav button").forEach(button=>{
   button.classList.remove("active");
@@ -634,12 +700,46 @@ function showPage(page,btn){
 
  btn.classList.add("active");
 
- if(page==="history"){
-  renderHistory();
+ if(page==="history")renderHistory();
+
+}
+
+// ANGKA INPUT
+
+function num(id){
+ return Number($(id).value);
+}
+
+function validNumber(value){
+ return Number.isFinite(value);
+}
+
+// FORMAT UANG
+
+function money(value,currency){
+
+ if(currency==="IDR"){
+  return "Rp "+value.toLocaleString("id-ID",{
+   maximumFractionDigits:2
+  });
  }
+
+ if(currency==="USC"){
+  return value.toLocaleString("en-US",{
+   minimumFractionDigits:2,
+   maximumFractionDigits:2
+  })+" USC";
+ }
+
+ return "$"+value.toLocaleString("en-US",{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+ });
+
 }
 
 // PILIHAN AKUN BROKER
+
 function updateAccountOptions(){
 
  const broker=$("broker").value;
@@ -648,9 +748,21 @@ function updateAccountOptions(){
  let options=[];
 
  if(broker==="Exness"){
-  options=["Standard","Standard Cent","Pro","Raw Spread","Zero"];
+  options=[
+   "Standard",
+   "Standard Cent",
+   "Pro",
+   "Raw Spread",
+   "Zero"
+  ];
  }else if(broker==="HFM"){
-  options=["Cent","Premium","Pro","Zero","Top-up Bonus"];
+  options=[
+   "Cent",
+   "Premium",
+   "Pro",
+   "Zero",
+   "Top-up Bonus"
+  ];
  }else{
   options=["Manual"];
  }
@@ -664,20 +776,21 @@ function updateAccountOptions(){
   account.appendChild(option);
  });
 
- if(broker==="HFM" && options.includes("Cent")){
-  account.value="Cent";
- }else{
-  account.value=options[0];
+ if(broker==="HFM"){
+  account.value="Premium";
+ }else if(broker==="Exness"){
+  account.value="Standard";
  }
 
  applyPreset();
+
 }
 
-// SPESIFIKASI AWAL INSTRUMEN
+// PRESET INSTRUMEN
+
 function applyPreset(){
 
  const symbol=$("symbol").value;
- const broker=$("broker").value;
  const account=$("account").value;
 
  let contract=100;
@@ -686,19 +799,24 @@ function applyPreset(){
  if(symbol==="XAUUSD"){
   contract=100;
   tick=0.01;
- }else if(symbol==="EURUSD" || symbol==="GBPUSD"){
+ }
+ else if(symbol==="EURUSD" || symbol==="GBPUSD"){
   contract=100000;
   tick=0.0001;
- }else if(symbol==="USDJPY"){
+ }
+ else if(symbol==="USDJPY"){
   contract=100000;
   tick=0.01;
- }else if(symbol==="BTCUSD"){
+ }
+ else if(symbol==="BTCUSD"){
   contract=1;
   tick=0.01;
- }else if(symbol==="INDEX"){
+ }
+ else if(symbol==="INDEX"){
   contract=1;
   tick=0.1;
- }else{
+ }
+ else{
   contract=1;
   tick=0.01;
  }
@@ -706,12 +824,12 @@ function applyPreset(){
  $("contract").value=contract;
  $("tickSize").value=tick;
 
- // Tick Value harus diisi sesuai spesifikasi broker.
+ // Tick Value tidak diisi otomatis karena
+ // dapat berbeda berdasarkan broker dan akun.
+
  $("tickValue").value="";
 
- if(broker==="HFM" && account==="Cent"){
-  $("currency").value="USC";
- }else if(account==="Standard Cent"){
+ if(account==="Cent" || account==="Standard Cent"){
   $("currency").value="USC";
  }else{
   $("currency").value="USD";
@@ -719,103 +837,159 @@ function applyPreset(){
 
 }
 
-// AMBIL ANGKA INPUT
-function num(id){
- return Number($(id).value);
-}
-
-// FORMAT UANG
-function money(value,currency){
-
- if(currency==="IDR"){
-  return "Rp "+value.toLocaleString("id-ID",{maximumFractionDigits:2});
- }
-
- if(currency==="USC"){
-  return value.toFixed(2)+" USC";
- }
-
- return "$"+value.toFixed(2);
-}
-
 // KALKULATOR LOT
+
 function calculateLot(){
 
  const balance=num("balance");
  const risk=num("risk");
  const entry=num("entry");
  const sl=num("sl");
+
  const tickSize=num("tickSize");
  const tickValue=num("tickValue");
+
  const minLot=num("minLot");
  const maxLot=num("maxLot");
  const step=num("lotStep");
 
  const direction=$("direction").value;
  const currency=$("currency").value;
+
  const result=$("lotResult");
 
+ const values=[
+  balance,risk,entry,sl,
+  tickSize,tickValue,
+  minLot,maxLot,step
+ ];
+
+ if(!values.every(validNumber)){
+  result.innerHTML='<p class="warning">Periksa kembali semua angka yang dimasukkan.</p>';
+  return;
+ }
+
  if(balance<=0 || risk<=0 || risk>100){
-  result.innerHTML='<p class="warning">Masukkan saldo dan risiko yang valid.</p>';
+  result.innerHTML='<p class="warning">Saldo harus lebih dari 0 dan risiko harus antara 0,01% sampai 100%.</p>';
   return;
  }
 
- if(entry<=0 || sl<=0 || tickSize<=0 || tickValue<=0 || step<=0 || minLot<=0 || maxLot<=0){
-  result.innerHTML='<p class="warning">Lengkapi Entry, Stop Loss, Tick Size, Tick Value, Minimal Lot, Maksimal Lot, dan Lot Step dengan nilai yang benar.</p>';
+ if(entry<=0 || sl<=0 || tickSize<=0 || tickValue<=0){
+  result.innerHTML='<p class="warning">Entry, Stop Loss, Tick Size, dan Tick Value harus lebih dari 0.</p>';
   return;
  }
 
- if(minLot>maxLot){
-  result.innerHTML='<p class="warning">Minimal lot tidak boleh lebih besar dari maksimal lot.</p>';
+ if(minLot<=0 || maxLot<=0 || step<=0 || minLot>maxLot){
+  result.innerHTML='<p class="warning">Periksa Minimal Lot, Maksimal Lot, dan Lot Step.</p>';
   return;
  }
 
- if((direction==="BUY" && sl>=entry) || (direction==="SELL" && sl<=entry)){
-  result.innerHTML='<p class="warning">Stop Loss tidak sesuai dengan arah posisi.</p>';
+ if(direction==="BUY" && sl>=entry){
+  result.innerHTML='<p class="warning">Untuk BUY, Stop Loss harus lebih rendah dari Entry.</p>';
+  return;
+ }
+
+ if(direction==="SELL" && sl<=entry){
+  result.innerHTML='<p class="warning">Untuk SELL, Stop Loss harus lebih tinggi dari Entry.</p>';
   return;
  }
 
  const distance=Math.abs(entry-sl);
  const ticks=distance/tickSize;
+
  const riskMoney=balance*risk/100;
+
+ // Risiko per 1 lot
  const riskPerLot=ticks*tickValue;
 
- if(riskPerLot<=0 || !Number.isFinite(riskPerLot)){
-  result.innerHTML='<p class="warning">Tidak dapat menghitung risiko per lot.</p>';
+ if(!validNumber(riskPerLot) || riskPerLot<=0){
+  result.innerHTML='<p class="warning">Tidak dapat menghitung risiko per lot. Periksa Tick Value.</p>';
   return;
  }
 
  const rawLot=riskMoney/riskPerLot;
- const lot=Math.floor((rawLot+1e-10)/step)*step;
- const roundedLot=Number(lot.toFixed(8));
+
+ // Pembulatan ke bawah mengikuti Lot Step
+ const precision=Math.min(
+  8,
+  Math.max(0,(String(step).split(".")[1]||"").length)
+ );
+
+ const lotUnits=Math.floor(
+  (rawLot+1e-10)/step
+ );
+
+ const roundedLot=Number(
+  (lotUnits*step).toFixed(precision)
+ );
 
  if(roundedLot<minLot){
+
   result.innerHTML=`
   <div class="result">
-   <p>Lot hasil perhitungan: <strong>${roundedLot}</strong></p>
-   <p class="warning">Lot berada di bawah minimal lot broker (${minLot}). Risiko yang diinginkan mungkin terlalu kecil untuk jarak Stop Loss tersebut.</p>
+   <p>Lot hasil perhitungan</p>
+   <strong>${roundedLot}</strong>
+   <p class="warning">
+   Lot berada di bawah minimal lot broker (${minLot}).
+   Kurangi risiko atau sesuaikan jarak Stop Loss.
+   </p>
   </div>`;
+
   return;
  }
 
  if(roundedLot>maxLot){
-  result.innerHTML='<p class="warning">Lot melebihi maksimal lot yang dimasukkan.</p>';
+
+  result.innerHTML=`
+  <p class="warning">
+  Lot melebihi maksimal lot broker (${maxLot}).
+  Periksa saldo, risiko, dan spesifikasi kontrak.
+  </p>`;
+
   return;
  }
 
  const estimatedRisk=roundedLot*riskPerLot;
 
+ const actualRiskPercent=estimatedRisk/balance*100;
+
  result.innerHTML=`
  <div class="result">
+
   <p>Rekomendasi ukuran lot</p>
-  <strong>${roundedLot}</strong>
+
+  <strong>${roundedLot.toFixed(precision)}</strong>
+
   <hr>
+
+  <p>Broker: <b>${$("broker").value}</b></p>
+  <p>Akun: <b>${$("account").value}</b></p>
+  <p>Instrumen: <b>${$("symbol").value}</b></p>
+
   <p>Saldo: <b>${money(balance,currency)}</b></p>
-  <p>Risiko yang direncanakan: <b>${money(riskMoney,currency)}</b></p>
-  <p>Perkiraan risiko setelah pembulatan lot: <b>${money(estimatedRisk,currency)}</b></p>
-  <p>Jarak Stop Loss: <b>${distance}</b></p>
-  <p>Jumlah Tick: <b>${ticks.toFixed(2)}</b></p>
-  <p class="small">Perkiraan belum memasukkan spread, komisi, swap, dan perubahan nilai tukar.</p>
+
+  <p>Risiko yang direncanakan:
+  <b>${money(riskMoney,currency)}</b></p>
+
+  <p>Perkiraan risiko setelah pembulatan:
+  <b>${money(estimatedRisk,currency)}</b></p>
+
+  <p>Persentase risiko aktual:
+  <b>${actualRiskPercent.toFixed(3)}%</b></p>
+
+  <p>Jarak Stop Loss:
+  <b>${distance}</b></p>
+
+  <p>Jumlah Tick:
+  <b>${ticks.toFixed(2)}</b></p>
+
+  <p>Risiko per 1 Lot:
+  <b>${money(riskPerLot,currency)}</b></p>
+
+  <p class="small">
+  Hasil merupakan estimasi sebelum spread, komisi, swap, dan slippage.
+  </p>
+
  </div>`;
 
  saveHistory({
@@ -829,30 +1003,38 @@ function calculateLot(){
 }
 
 // KALKULATOR RISK REWARD
+
 function calculateRR(){
 
  const entry=num("rrEntry");
  const sl=num("rrSL");
  const tp=num("rrTP");
+
  const direction=$("rrDirection").value;
  const result=$("rrResult");
 
- if(entry<=0 || sl<=0 || tp<=0){
+ if(![entry,sl,tp].every(validNumber) ||
+    entry<=0 || sl<=0 || tp<=0){
+
   result.innerHTML='<p class="warning">Masukkan semua harga dengan benar.</p>';
   return;
  }
 
- if((direction==="BUY" && (sl>=entry || tp<=entry)) ||
-    (direction==="SELL" && (sl<=entry || tp>=entry))){
-  result.innerHTML='<p class="warning">Periksa kembali posisi Entry, Stop Loss, dan Take Profit.</p>';
+ if(direction==="BUY" && (sl>=entry || tp<=entry)){
+  result.innerHTML='<p class="warning">BUY: Stop Loss harus di bawah Entry dan Take Profit harus di atas Entry.</p>';
+  return;
+ }
+
+ if(direction==="SELL" && (sl<=entry || tp>=entry)){
+  result.innerHTML='<p class="warning">SELL: Stop Loss harus di atas Entry dan Take Profit harus di bawah Entry.</p>';
   return;
  }
 
  const risk=Math.abs(entry-sl);
  const reward=Math.abs(tp-entry);
 
- if(risk<=0){
-  result.innerHTML='<p class="warning">Jarak Stop Loss tidak valid.</p>';
+ if(risk<=0 || reward<=0){
+  result.innerHTML='<p class="warning">Jarak risiko dan reward harus lebih dari 0.</p>';
   return;
  }
 
@@ -860,28 +1042,44 @@ function calculateRR(){
 
  result.innerHTML=`
  <div class="result">
+
   <p>Risk: <b>${risk}</b></p>
+
   <p>Reward: <b>${reward}</b></p>
+
   <p>Risk Reward Ratio</p>
+
   <strong>1 : ${ratio.toFixed(2)}</strong>
+
+  <p class="small">
+  Artinya setiap 1 unit risiko memiliki potensi reward ${ratio.toFixed(2)} unit.
+  </p>
+
  </div>`;
 
 }
 
 // KALKULATOR PROFIT LOSS
+
 function calculatePNL(){
 
  const entry=num("pEntry");
  const exit=num("pExit");
  const lot=num("pLot");
+
  const tickSize=num("pTickSize");
  const tickValue=num("pTickValue");
 
  const direction=$("pDirection").value;
+ const currency=$("pCurrency").value;
+
  const result=$("pnlResult");
 
- if(entry<=0 || exit<=0 || lot<=0 || tickSize<=0 || tickValue<=0){
-  result.innerHTML='<p class="warning">Lengkapi semua nilai, termasuk Tick Value.</p>';
+ if(![entry,exit,lot,tickSize,tickValue].every(validNumber) ||
+    entry<=0 || exit<=0 || lot<=0 ||
+    tickSize<=0 || tickValue<=0){
+
+  result.innerHTML='<p class="warning">Lengkapi semua nilai dengan benar, termasuk Tick Value.</p>';
   return;
  }
 
@@ -892,24 +1090,55 @@ function calculatePNL(){
  }
 
  const ticks=difference/tickSize;
+
  const pnl=ticks*tickValue*lot;
+
+ if(!validNumber(pnl)){
+  result.innerHTML='<p class="warning">Hasil perhitungan tidak valid.</p>';
+  return;
+ }
+
+ const status=pnl>=0
+  ?'<span class="success">PROFIT</span>'
+  :'<span class="danger">LOSS</span>';
 
  result.innerHTML=`
  <div class="result">
+
   <p>Perkiraan Profit / Loss</p>
-  <strong>${pnl>=0?"+":""}${pnl.toFixed(2)}</strong>
-  <p>${pnl>=0?'<span class="success">Profit</span>':'<span class="warning">Loss</span>'}</p>
-  <p>Jumlah Tick: ${ticks.toFixed(2)}</p>
-  <p class="small">Belum termasuk spread, komisi, swap, dan konversi mata uang.</p>
+
+  <strong>${pnl>=0?"+":""}${money(pnl,currency)}</strong>
+
+  <p>${status}</p>
+
+  <hr>
+
+  <p>Posisi: <b>${direction}</b></p>
+
+  <p>Lot: <b>${lot}</b></p>
+
+  <p>Perubahan harga: <b>${Math.abs(exit-entry)}</b></p>
+
+  <p>Jumlah Tick: <b>${ticks.toFixed(2)}</b></p>
+
+  <p class="small">
+  Belum termasuk spread, komisi, swap, slippage, dan konversi mata uang.
+  </p>
+
  </div>`;
 
 }
 
 // RIWAYAT
+
 function getHistory(){
 
  try{
-  return JSON.parse(localStorage.getItem("tc22History")||"[]");
+  const data=JSON.parse(
+   localStorage.getItem(HISTORY_KEY)||"[]"
+  );
+
+  return Array.isArray(data)?data:[];
  }catch(e){
   return [];
  }
@@ -918,34 +1147,52 @@ function getHistory(){
 
 function saveHistory(item){
 
- const history=getHistory();
+ try{
 
- history.unshift(item);
+  const history=getHistory();
 
- localStorage.setItem(
-  "tc22History",
-  JSON.stringify(history.slice(0,100))
- );
+  history.unshift(item);
+
+  localStorage.setItem(
+   HISTORY_KEY,
+   JSON.stringify(history.slice(0,100))
+  );
+
+ }catch(e){
+
+  console.warn("Riwayat tidak dapat disimpan:",e);
+
+ }
 
 }
 
 function renderHistory(){
 
  const history=getHistory();
+
  const body=$("historyBody");
 
  body.innerHTML="";
 
- $("emptyHistory").style.display=history.length?"none":"block";
+ $("emptyHistory").style.display=
+  history.length?"none":"block";
 
  history.forEach(item=>{
 
   const tr=document.createElement("tr");
 
-  [item.date,item.symbol,item.broker,item.lot,item.risk].forEach(value=>{
+  [
+   item.date,
+   item.symbol,
+   item.broker,
+   item.lot,
+   item.risk
+  ].forEach(value=>{
 
    const td=document.createElement("td");
-   td.textContent=value;
+
+   td.textContent=value??"-";
+
    tr.appendChild(td);
 
   });
@@ -960,7 +1207,8 @@ function clearHistory(){
 
  if(confirm("Yakin ingin menghapus semua riwayat?")){
 
-  localStorage.removeItem("tc22History");
+  localStorage.removeItem(HISTORY_KEY);
+
   renderHistory();
 
  }
@@ -968,6 +1216,7 @@ function clearHistory(){
 }
 
 // EXPORT CSV
+
 function exportHistory(){
 
  const history=getHistory();
@@ -989,7 +1238,9 @@ function exportHistory(){
    item.risk
   ];
 
-  csv+=values.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")+"\n";
+  csv+=values.map(value=>
+   '"'+String(value??"").replace(/"/g,'""')+'"'
+  ).join(",")+"\n";
 
  });
 
@@ -998,63 +1249,99 @@ function exportHistory(){
  });
 
  const url=URL.createObjectURL(blob);
+
  const a=document.createElement("a");
 
  a.href=url;
  a.download="riwayat-tradercalc.csv";
- a.click();
 
- URL.revokeObjectURL(url);
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 
 }
 
-// SIMPAN PENGATURAN
+// PENGATURAN
+
 function saveSettings(){
 
  const currency=$("defaultCurrency").value;
  const risk=num("defaultRisk");
 
- if(risk<=0 || risk>100){
-  $("settingsMessage").textContent="Risiko harus lebih dari 0 dan maksimal 100%.";
+ if(!validNumber(risk) || risk<0.01 || risk>100){
+
+  $("settingsMessage").textContent=
+   "Risiko harus antara 0,01% sampai 100%.";
+
   return;
  }
 
- localStorage.setItem(
-  "tc22Settings",
-  JSON.stringify({currency,risk})
- );
+ const settings={currency,risk};
 
- $("currency").value=currency;
- $("risk").value=risk;
+ try{
 
- $("settingsMessage").textContent="Pengaturan berhasil disimpan.";
+  localStorage.setItem(
+   SETTINGS_KEY,
+   JSON.stringify(settings)
+  );
+
+  $("currency").value=currency;
+  $("risk").value=risk;
+
+  $("settingsMessage").textContent=
+   "Pengaturan berhasil disimpan.";
+
+ }catch(e){
+
+  $("settingsMessage").textContent=
+   "Gagal menyimpan pengaturan di perangkat.";
+
+ }
 
 }
 
 // MUAT PENGATURAN
+
 function loadSettings(){
 
  try{
 
   const settings=JSON.parse(
-   localStorage.getItem("tc22Settings")||"null"
+   localStorage.getItem(SETTINGS_KEY)||"null"
   );
 
   if(settings){
 
-   $("defaultCurrency").value=settings.currency;
-   $("defaultRisk").value=settings.risk;
+   if(["USD","USC","IDR"].includes(settings.currency)){
 
-   $("currency").value=settings.currency;
-   $("risk").value=settings.risk;
+    $("defaultCurrency").value=settings.currency;
+    $("currency").value=settings.currency;
+
+   }
+
+   if(validNumber(Number(settings.risk)) &&
+      Number(settings.risk)>=0.01 &&
+      Number(settings.risk)<=100){
+
+    $("defaultRisk").value=settings.risk;
+    $("risk").value=settings.risk;
+
+   }
 
   }
 
- }catch(e){}
+ }catch(e){
+
+  console.warn("Pengaturan tidak dapat dimuat:",e);
+
+ }
 
 }
 
 // INISIALISASI
+
 updateAccountOptions();
 loadSettings();
 
