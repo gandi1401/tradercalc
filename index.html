@@ -185,6 +185,29 @@ footer{
 }
 footer a{color:#93c5fd;text-decoration:none}
 .hidden{display:none!important}
+
+/* AREA IKLAN */
+.ad-slot{
+  width:100%;
+  min-height:60px;
+  margin:14px 0;
+  padding:10px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  text-align:center;
+  overflow:hidden;
+}
+.ad-label{
+  color:var(--muted);
+  font-size:10px;
+  margin-bottom:8px;
+  letter-spacing:1px;
+}
+.ad-slot iframe{
+  max-width:100%;
+}
+
 @media(max-width:500px){
   .grid{grid-template-columns:1fr}
   .container{padding:10px}
@@ -218,6 +241,14 @@ footer a{color:#93c5fd;text-decoration:none}
   <button data-tab="privacy">Privasi</button>
   <button data-tab="disclaimer">Disclaimer</button>
 </nav>
+
+<!-- IKLAN 1: NATIVE BANNER -->
+<div class="ad-slot">
+  <div class="ad-label">ADVERTISEMENT</div>
+  <script async fetchpriority="high" data-cfasync="false"
+  src="https://bauval.org/21/3622b200df970d552d08b7390101b660"></script>
+  <div id="container-3622b200df970d552d08b7390101b660"></div>
+</div>
 
 <!-- KALKULATOR LOT -->
 <section class="panel active" id="lot">
@@ -338,6 +369,13 @@ footer a{color:#93c5fd;text-decoration:none}
 </div>
 </section>
 
+<!-- IKLAN 2 -->
+<div class="ad-slot">
+  <div class="ad-label">ADVERTISEMENT</div>
+  <script data-cfasync="false"
+  src="https://bauval.org/14/ed52d24819547fb5a076a09f252d9153"></script>
+</div>
+
 <!-- PANDUAN TICK VALUE -->
 <section class="panel" id="tick">
 <h2>Panduan Tick Value</h2>
@@ -403,6 +441,22 @@ footer a{color:#93c5fd;text-decoration:none}
   <div class="small" id="rrDescription"></div>
 </div>
 </section>
+
+<!-- IKLAN 3: BANNER 320x50 -->
+<div class="ad-slot">
+  <div class="ad-label">ADVERTISEMENT</div>
+  <script>
+    atOptions = {
+      'key' : 'cffb0889a99885bab66f79d820c6d4b7',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+  </script>
+  <script data-cfasync="false"
+  src="https://bauval.org/22/cffb0889a99885bab66f79d820c6d4b7"></script>
+</div>
 
 <!-- PROFIT LOSS -->
 <section class="panel" id="pnl">
@@ -567,6 +621,15 @@ footer a{color:#93c5fd;text-decoration:none}
 <p>Trading forex, emas, indeks, dan cryptocurrency memiliki risiko kerugian yang tinggi. Pengguna bertanggung jawab sepenuhnya atas keputusan trading masing-masing.</p>
 </section>
 
+</div>
+
+<!-- IKLAN 4 -->
+<div class="container">
+  <div class="ad-slot">
+    <div class="ad-label">ADVERTISEMENT</div>
+    <script data-cfasync="false"
+    src="https://abscloud.org/1/994d53beb0c75e4c41eab713abb59daa"></script>
+  </div>
 </div>
 
 <footer>
@@ -749,8 +812,7 @@ function applyInstrumentPreset(){
   $("contract").value=contract;
   $("tickSize").value=tickSize;
 
-  // Tick Value tidak diisi otomatis karena dapat
-  // berbeda berdasarkan spesifikasi broker dan akun.
+  // Tick Value harus diperiksa sesuai spesifikasi broker.
   $("tickValue").value="";
 
   $("minLot").value="0.01";
@@ -1120,7 +1182,5 @@ function initialize(){
 initialize();
 
 </script>
-  <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/3622b200df970d552d08b7390101b660"></script>
-<div id="container-3622b200df970d552d08b7390101b660"></div>
 </body>
 </html>
